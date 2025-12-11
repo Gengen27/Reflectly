@@ -1,0 +1,16 @@
+<h1>投稿一覧</h1>
+
+<%= link_to "新規投稿", new_post_path %>
+
+<% @posts.each do |post| %>
+  <div class="post-item">
+    <h2><%= link_to post.title, post_path(post) %></h2>
+    <p>カテゴリ: <%= post.category.name %></p>
+    <p><%= post.content.truncate(100) %></p>
+    <p>作成日: <%= post.created_at.strftime("%Y年%m月%d日") %></p>
+  </div>
+<% end %>
+
+<% if @posts.empty? %>
+  <p>投稿がありません。</p>
+<% end %>
