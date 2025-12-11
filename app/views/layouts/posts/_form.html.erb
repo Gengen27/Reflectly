@@ -1,0 +1,47 @@
+<%= form_with model: @post, local: true do |f| %>
+  <% if @post.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(@post.errors.count, "件のエラー") %>があります:</h2>
+      <ul>
+        <% @post.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= f.label :category_id, "カテゴリ" %>
+    <%= f.collection_select :category_id, @categories, :id, :name, { prompt: "カテゴリを選択してください" } %>
+  </div>
+
+  <div class="field">
+    <%= f.label :title, "タイトル" %>
+    <%= f.text_field :title %>
+  </div>
+
+  <div class="field">
+    <%= f.label :content, "失敗の内容" %>
+    <%= f.text_area :content, rows: 5 %>
+  </div>
+
+  <div class="field">
+    <%= f.label :cause, "原因" %>
+    <%= f.text_area :cause, rows: 3 %>
+  </div>
+
+  <div class="field">
+    <%= f.label :solution, "対策・改善策" %>
+    <%= f.text_area :solution, rows: 3 %>
+  </div>
+
+  <div class="field">
+    <%= f.label :learning, "得られた学び" %>
+    <%= f.text_area :learning, rows: 3 %>
+  </div>
+
+  <div class="actions">
+    <%= f.submit %>
+    <%= link_to "キャンセル", posts_path %>
+  </div>
+<% end %>
